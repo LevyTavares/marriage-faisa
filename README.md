@@ -1,75 +1,15 @@
-# React + TypeScript + Vite
+# Nossa Meta 2027
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicativo para Isaías e Fabíola acompanharem juntos a meta de guardar R$ 10.000 em 2027 para o noivado e o casamento.
 
-Currently, two official plugins are available:
+## Configuração local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Copie a connection string do Neon para `DATABASE_URL` em `.env.local`. Essa variável é usada exclusivamente pelas funções serverless; não use o prefixo `VITE_`.
+2. Execute [`db/schema.sql`](./db/schema.sql) e depois [`db/seed.sql`](./db/seed.sql) no SQL Editor do Neon. O seed pode ser executado novamente sem duplicar os marcos existentes.
+3. Instale dependências com `npm install` e inicie o Vite com `npm run dev`.
 
-## React Compiler
+As rotas `/api/deposits` e `/api/milestones` são funções serverless da Vercel. Para desenvolvimento local dessas rotas, use a CLI da Vercel (`vercel dev`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploy na Vercel
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Importe o projeto e mantenha o build command `npm run build` e o diretório de saída `dist`. Configure `DATABASE_URL` nas Environment Variables da Vercel para cada ambiente (Development, Preview e Production) e faça um novo deploy após salvar. Não publique a connection string no código ou em variáveis `VITE_*`.
