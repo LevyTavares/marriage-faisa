@@ -3,15 +3,40 @@ import './components.scss'
 interface ProgressHeaderProps {
   total: number
   goal: number
+  isaiahTotal: number
+  fabiolaTotal: number
 }
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
-  maximumFractionDigits: 0,
 })
 
-export default function ProgressHeader({ total, goal }: ProgressHeaderProps) {
+function IndividualProgress({ name, total, className }: { name: string; total: number; className: string }) {
+  const goal = 5_000
+  const progress = Math.min((total / goal) * 100, 100)
+
+  return (
+    <div className={`individual-progress individual-progress--${className}`}>
+      <div className="individual-progress__label">
+        <strong>{name}: {currency.format(total)} / {currency.format(goal)}</strong>
+        <span>{progress.toFixed(1)}%</span>
+      </div>
+      <div
+        className="progress-track"
+        role="progressbar"
+        aria-label={`Progresso de ${name}`}
+        aria-valuenow={Math.round(progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <span style={{ width: `${progress}%` }} />
+      </div>
+    </div>
+  )
+}
+
+export default function ProgressHeader({ total, goal, isaiahTotal, fabiolaTotal }: ProgressHeaderProps) {
   const progress = Math.min((total / goal) * 100, 100)
 
   return (
@@ -48,6 +73,10 @@ export default function ProgressHeader({ total, goal }: ProgressHeaderProps) {
         <div className="goal-card__footer">
           <span>{progress.toFixed(1)}% do caminho percorrido</span>
           <span>{currency.format(Math.max(goal - total, 0))} restantes</span>
+        </div>
+        <div className="individual-progress-list">
+          <IndividualProgress className="isaias" name="Isaías" total={isaiahTotal} />
+          <IndividualProgress className="fabiola" name="Fabíola" total={fabiolaTotal} />
         </div>
       </div>
     </header>

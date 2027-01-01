@@ -32,7 +32,6 @@ export default function App() {
   const [milestones, setMilestones] = useState<Milestone[]>([])
   const [activeTab, setActiveTab] = useState<TabId>('overview')
   const [author, setAuthor] = useState<Author>('Isaías')
-  const [selectedTile, setSelectedTile] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -69,15 +68,21 @@ export default function App() {
   }, [loadData])
 
   const total = deposits.reduce((sum, deposit) => sum + Number(deposit.amount), 0)
+  const isaiahTotal = deposits
+    .filter((deposit) => deposit.author === 'Isaías')
+    .reduce((sum, deposit) => sum + Number(deposit.amount), 0)
+  const fabiolaTotal = deposits
+    .filter((deposit) => deposit.author === 'Fabíola')
+    .reduce((sum, deposit) => sum + Number(deposit.amount), 0)
 
   async function createDeposit(data: {
     author: Author
     amount: number
     note: string
-    tile_id: string | null
+    tile_id?: string | null
   }) {
-    await depositsApi.create(data)
-    setSelectedTile(null)
+    const createdDeposit = await depositsApi.create(data)
+    setDeposits((current) => [createdDeposit, ...current])
     celebrate()
     void loadData()
   }
@@ -117,7 +122,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <ProgressHeader total={total} goal={goal} />
+      <ProgressHeader
+        fabiolaTotal={fabiolaTotal}
+        goal={goal}
+        isaiahTotal={isaiahTotal}
+        total={total}
+      />
       {error && <div className="app-error" role="alert">{error}</div>}
       <nav className="tabs" aria-label="Seções do aplicativo">
         {tabs.map((tab) => (
@@ -150,9 +160,12 @@ export default function App() {
                   author={author}
                   onAuthorChange={setAuthor}
                   onSubmit={createDeposit}
-                  selectedTile={selectedTile}
                 />
-                <DepositGrid deposits={deposits} onSelectTile={setSelectedTile} />
+                <DepositGrid
+                  deposits={deposits}
+                  onCreateDeposit={createDeposit}
+                  onDeleteDeposit={deleteDeposit}
+                />
               </div>
             )}
             {activeTab === 'history' && <HistoryList deposits={deposits} onDelete={deleteDeposit} />}

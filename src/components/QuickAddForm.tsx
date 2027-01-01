@@ -5,16 +5,12 @@ import './components.scss'
 interface QuickAddFormProps {
   author: Author
   onAuthorChange: (author: Author) => void
-  selectedTile: string | null
   onSubmit: (data: { author: Author; amount: number; note: string; tile_id: string | null }) => Promise<void>
 }
-
-const tileAmount = 100
 
 export default function QuickAddForm({
   author,
   onAuthorChange,
-  selectedTile,
   onSubmit,
 }: QuickAddFormProps) {
   const [amount, setAmount] = useState('')
@@ -24,8 +20,7 @@ export default function QuickAddForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const enteredAmount = selectedTile ? String(tileAmount) : amount
-    const parsedAmount = Number(enteredAmount.replace(',', '.'))
+    const parsedAmount = Number(amount.replace(',', '.'))
     if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
       setError('Informe um valor maior que zero.')
       return
@@ -34,7 +29,7 @@ export default function QuickAddForm({
     setSubmitting(true)
     setError('')
     try {
-      await onSubmit({ author, amount: parsedAmount, note, tile_id: selectedTile })
+      await onSubmit({ author, amount: parsedAmount, note, tile_id: null })
       setAmount('')
       setNote('')
     } catch (submitError) {
@@ -77,12 +72,10 @@ export default function QuickAddForm({
           required
           type="number"
           step="0.01"
-          readOnly={Boolean(selectedTile)}
-          value={selectedTile ? String(tileAmount) : amount}
+          value={amount}
           onChange={(event) => setAmount(event.target.value)}
         />
       </div>
-      {selectedTile && <p className="selected-tile">Passo selecionado: {selectedTile.replace('tile-', '#')} · R$ 100</p>}
       <label className="field-label" htmlFor="deposit-note">Anotação <span>(opcional)</span></label>
       <input
         className="text-input"

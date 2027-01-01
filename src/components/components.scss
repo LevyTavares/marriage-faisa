@@ -101,6 +101,43 @@
   }
 }
 
+.individual-progress-list {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid $border;
+}
+
+.individual-progress__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  color: $muted;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    color: $text;
+    font-weight: 500;
+  }
+}
+
+.individual-progress {
+  .progress-track {
+    height: 0.38rem;
+    margin-top: 0.45rem;
+  }
+
+  &--isaias .progress-track span {
+    background: $isaiah;
+  }
+
+  &--fabiola .progress-track span {
+    background: $fabiola;
+  }
+}
+
 .goal-card__footer {
   margin-top: 0.65rem;
   color: $muted;
@@ -295,38 +332,102 @@
   padding: 1.1rem;
 }
 
-.deposit-grid {
+.deposit-months {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: clamp(0.2rem, 1vw, 0.4rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
-.deposit-tile {
-  display: grid;
-  aspect-ratio: 1;
-  place-items: center;
-  padding: 0;
+.deposit-month {
+  min-width: 0;
+  padding: 0.6rem;
   border: 1px solid $border;
-  border-radius: 0.28rem;
-  color: $muted;
+  border-radius: 0.8rem;
   background: $background;
+
+  &--complete {
+    background: linear-gradient(145deg, rgba($accent, 0.08), $background 70%);
+  }
+}
+
+.deposit-month__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+
+  h3 {
+    overflow: hidden;
+    margin: 0;
+    color: $text;
+    font-size: 0.72rem;
+    font-weight: 550;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.deposit-month__complete {
+  color: $accent;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.deposit-month__slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.deposit-slot {
+  display: grid;
+  min-width: 0;
+  min-height: 3.2rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.12rem;
+  border: 1px solid $border;
+  border-radius: 0.55rem;
+  color: $muted;
+  background: $surface;
   cursor: pointer;
   font: inherit;
-  font-size: clamp(0.48rem, 1.8vw, 0.7rem);
-  transition: border-color 130ms ease, background 130ms ease, color 130ms ease;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 
   &:hover:not(:disabled) {
     border-color: $accent;
-    color: $accent;
-    background: rgba($accent, 0.1);
+    color: $text;
   }
 
-  &--filled {
-    border-color: rgba($accent, 0.35);
-    color: $accent;
-    background: rgba($accent, 0.15);
-    cursor: default;
+  &:disabled {
+    cursor: wait;
+    opacity: 0.65;
   }
+
+  &--isaias.is-paid {
+    border-color: rgba($isaiah, 0.5);
+    color: $isaiah;
+    background: rgba($isaiah, 0.12);
+  }
+
+  &--fabiola.is-paid {
+    border-color: rgba($fabiola, 0.5);
+    color: $fabiola;
+    background: rgba($fabiola, 0.12);
+  }
+}
+
+.deposit-slot__author {
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.deposit-slot__amount {
+  font-size: 0.56rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .grid-legend {
@@ -351,6 +452,13 @@
   }
 }
 
+.flexibility-note {
+  margin: 0.65rem 0 0;
+  color: $muted;
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
 .legend-dot {
   width: 0.48rem;
   height: 0.48rem;
@@ -360,6 +468,16 @@
   &--filled {
     border-color: $accent;
     background: $accent;
+  }
+
+  &--isaiah {
+    border-color: $isaiah;
+    background: $isaiah;
+  }
+
+  &--fabiola {
+    border-color: $fabiola;
+    background: $fabiola;
   }
 }
 
@@ -592,6 +710,27 @@
   .deposit-grid-panel {
     padding: 1.5rem;
   }
+
+  .deposit-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .deposit-month {
+    padding: 0.7rem;
+  }
+
+  .deposit-month__heading h3 {
+    font-size: 0.78rem;
+  }
+
+  .deposit-slot__author {
+    font-size: 0.64rem;
+  }
+
+  .deposit-slot__amount {
+    font-size: 0.6rem;
+  }
 }
 
 @media (max-width: 380px) {
@@ -610,5 +749,13 @@
   .grid-legend {
     gap: 0.6rem;
     font-size: 0.62rem;
+  }
+
+  .deposit-month {
+    padding: 0.5rem 0.4rem;
+  }
+
+  .deposit-slot__amount {
+    font-size: 0.5rem;
   }
 }
